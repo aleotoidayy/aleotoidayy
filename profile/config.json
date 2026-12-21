@@ -1,0 +1,104 @@
+{
+  "username": "aleotoidayy",
+  "shortName": "ALEOO",
+  "location": "Hanoi, Vietnam",
+  "photo": "profile/assets/photo.png",
+  "about": [
+    {
+      "message": "feat: đang cảm thấy nhớ em",
+      "date": "hôm nay",
+      "tag": "nhoemm"
+    },
+    {
+      "message": "docs: đang cảm thấy nhớ em",
+      "date": "tuần này",
+      "tag": "nhoemm"
+    },
+    {
+      "message": "release: đang cảm thấy nhớ em",
+      "date": "tháng trước",
+      "tag": "nhoemm"
+    },
+    {
+      "message": "đã tham gia github",
+      "date": "2025",
+      "tag": "aleoo"
+    }
+  ],
+  "projects": [
+    {
+      "name": "nghluan",
+      "url": "https://github.com/aleotoidayy/nghluan",
+      "description": "",
+      "language": "",
+      "tags": []
+    },
+    {
+      "name": "tangvoo",
+      "url": "https://github.com/aleotoidayy/tangvoo",
+      "description": "",
+      "language": "",
+      "tags": []
+    }
+  ],
+  "links": [
+    {
+      "label": "Telegram",
+      "subtitle": "@aleotoidayy",
+      "url": "https://t.me/aleotoidayy",
+      "icon": "telegram"
+    },
+    {
+      "label": "Mail",
+      "subtitle": "aleotoidayy@gmail.com",
+      "url": "mailto:aleotoidayy@gmail.com",
+      "icon": "mail"
+    }
+  ],
+  "colors": {
+    "light": {
+      "card": "#FBF3EC",
+      "border": "#EAD3CC",
+      "text": "#1E0B0C",
+      "sub": "#7A5E5A",
+      "glow": "#FFFFFF",
+      "tile": "#F7C6BF",
+      "squares": [
+        "#F1E2DD",
+        "#F7C6BF",
+        "#F08A80",
+        "#E1141A",
+        "#9A0B10"
+      ],
+      "photo": [
+        "#F7E6EC",
+        "#F9D0DE",
+        "#F3A9C4",
+        "#E57BA3",
+        "#BF4B7C"
+      ]
+    },
+    "dark": {
+      "card": "#140A0B",
+      "border": "#2E1A1C",
+      "text": "#FBF3EC",
+      "sub": "#A98F8B",
+      "glow": "#FFD9D6",
+      "tile": "#F08A80",
+      "squares": [
+        "#24100F",
+        "#5A0D12",
+        "#9A1218",
+        "#E1141A",
+        "#FF5A5E"
+      ],
+      "photo": [
+        "#2B1822",
+        "#5B2A41",
+        "#9C4A6C",
+        "#E88CB0",
+        "#FFC2D9"
+      ]
+    }
+  }
+}
