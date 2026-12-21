@@ -1,3 +1,4 @@
+<!-- Tạo tự động bởi profile/render.mjs. Hãy sửa profile/config.json. -->
 <div align="center">
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/header-dark.svg"><img src="profile/cards/header-light.svg" alt="ALEOO, Hanoi, Vietnam" width="100%"></picture>
