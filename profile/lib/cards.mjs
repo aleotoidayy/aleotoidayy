@@ -95,11 +95,6 @@ export function about(theme) {
     const hash = it.tag ?? crypto.createHash('sha1').update(it.message).digest('hex').slice(0, 7);
     let line = c.text(x, y + 8, hash, { size, fill: L[3] });
     x += (hash.length + 1) * adv;
-    if (i === 0) {
-      const head = '(HEAD -> main)';
-      line += c.text(x, y + 8, head, { size, weight: 700, fill: L[3] });
-      x += (head.length + 1) * adv;
-    }
     const room = Math.floor((W - 48 - 190 - x) / adv);
     line += c.text(x, y + 8, clip(it.message, room), { size });
     line += c.text(W - 48, y + 8, it.date, { size: 20, fill: theme.sub, anchor: 'end' });
