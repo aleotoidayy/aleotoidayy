@@ -9,7 +9,7 @@ const HALF = 630;
 
 /* ------------------------------------------------------------------ header */
 export function header(theme, photo, mode) {
-  const c = new Card({ w: W, h: 420, theme, T: 13, title: `${config.shortName}, ${config.location}`, desc: 'Đầu trang: ảnh pixel-art và tên trên lưới ô vuông.' });
+  const c = new Card({ w: W, h: 420, theme, T: 15, title: `${config.shortName}, ${config.location}`, desc: 'Đầu trang: ảnh pixel-art và tên trên lưới ô vuông.' });
   const L = theme.squares;
   const shades = ramp(theme.photo, 7);
   const levels = mode === 'dark' ? photo.dark : photo.light;
@@ -57,7 +57,7 @@ export function header(theme, photo, mode) {
     + `<mask id="nm-${mode}" maskUnits="userSpaceOnUse" x="${areaX}" y="${gy}" width="${areaW}" height="${gRows * pitch}">${mask}</mask></defs>`
     + `<g mask="url(#nm-${mode})"><rect class="x sweep" x="${r1(nameX - 160)}" y="${gy}" width="140" height="${r1(gRows * pitch)}" fill="url(#${gid})"/></g>`);
   const travel = r1(nameW + 200);
-  c.extraCss += `@keyframes sweep{0%,34%{transform:translateX(0)}52%,100%{transform:translateX(${travel}px)}}.sweep{animation:sweep 13s ease-in-out infinite}`;
+  c.extraCss += `@keyframes sweep{0%,34%{transform:translateX(0)}52%,100%{transform:translateX(${travel}px)}}.sweep{animation:sweep 15s ease-in-out infinite}`;
 
   // Username, role and location.
   c.add(c.text(areaX, 44, `~/${config.username}`, { size: 18, fill: theme.sub, cls: c.cls('fade', 0.4) }));
@@ -72,7 +72,7 @@ export function about(theme) {
   const items = config.about;
   const rowH = 58, top = 128;
   const h = top + (items.length - 1) * rowH + 66;
-  const T = 11;
+  const T = 15;
   const c = new Card({ w: W, h, theme, T, title: 'Giới thiệu dưới dạng git log', desc: items.map((i) => `${i.message} (${i.date})`).join('; ') });
   const L = theme.squares;
   c.add(c.text(48, 62, '$ git log --graph --oneline', { size: 22, fill: theme.sub, cls: c.cls('fade', 0.1) }));
@@ -80,14 +80,14 @@ export function about(theme) {
 
   const nodeX = 66;
   const len = (items.length - 1) * rowH;
-  const endPct = Math.round(((0.4 + (items.length - 1) * 0.55 + 0.2) / T) * 1000) / 10;
+  const endPct = Math.round(((0.4 + 0.2) / T) * 1000) / 10;
   if (len > 0) {
     c.add(`<path class="x draw" d="M${nodeX} ${top} V${top + len}" stroke="${L[3]}" stroke-width="3" fill="none" stroke-dasharray="${len}" stroke-dashoffset="0"/>`);
     c.extraCss += `@keyframes draw{0%,2%{stroke-dashoffset:${len};opacity:1}${endPct}%,88%{stroke-dashoffset:0;opacity:1}93%,100%{stroke-dashoffset:0;opacity:0}}.draw{animation:draw ${T}s ease-out infinite both}`;
   }
   items.forEach((it, i) => {
     const y = top + i * rowH;
-    const d = 0.4 + i * 0.55;
+    const d = 0.4;
     c.add(c.rect(nodeX - 8, y - 8, 16, 16, { fill: i === 0 ? L[4] : L[3], rx: 4, cls: c.cls('pop', d) }));
     let x = 100;
     const size = 24, adv = size * 0.6;
@@ -106,7 +106,7 @@ export function about(theme) {
 /* ------------------------------------------------------------------ streak */
 const days = (n) => `${n} ngày`;
 export function streak(theme, data) {
-  const c = new Card({ w: W, h: 380, theme, T: 14, title: 'Biểu đồ đóng góp và chuỗi ngày', desc: 'Một năm đóng góp gần nhất, chuỗi dài nhất sáng lên từng ngày.' });
+  const c = new Card({ w: W, h: 380, theme, T: 15, title: 'Biểu đồ đóng góp và chuỗi ngày', desc: 'Một năm đóng góp gần nhất, chuỗi dài nhất sáng lên từng ngày.' });
   const L = theme.squares;
   const { cols } = yearGrid(data.days);
   const st = streaks(data.days);
@@ -196,7 +196,7 @@ export function streak(theme, data) {
 
 /* ------------------------------------------------------------------ stats */
 export function stats(theme, data) {
-  const c = new Card({ w: HALF, h: 340, theme, T: 12, title: 'Thống kê', desc: 'Commit, pull request, issue, sao và repo dưới dạng các tháp khối theo thang log.' });
+  const c = new Card({ w: HALF, h: 340, theme, T: 15, title: 'Thống kê', desc: 'Commit, pull request, issue, sao và repo dưới dạng các tháp khối theo thang log.' });
   const L = theme.squares;
   const s = data.stats;
   const items = [['commit', s.commits], ['PR', s.prs], ['issue', s.issues], ['sao', s.stars], ['repo', s.repos]];
@@ -226,7 +226,7 @@ export function stats(theme, data) {
 
 /* ------------------------------------------------------------------ languages */
 export function languages(theme, data) {
-  const c = new Card({ w: HALF, h: 340, theme, T: 12, title: 'Ngôn ngữ', desc: 'Lưới 10x10, mỗi ô vuông là 1% mã nguồn.' });
+  const c = new Card({ w: HALF, h: 340, theme, T: 15, title: 'Ngôn ngữ', desc: 'Lưới 10x10, mỗi ô vuông là 1% mã nguồn.' });
   const L = theme.squares;
   const total = data.languages.reduce((sum, l) => sum + l.size, 0) || 1;
   let top = data.languages.slice(0, 4).map((l) => ({ name: l.name, size: l.size }));
@@ -259,7 +259,7 @@ export function languages(theme, data) {
 
 /* ------------------------------------------------------------------ projects */
 export function projectsHead(theme) {
-  const c = new Card({ w: W, h: 110, theme, T: 11, title: 'Dự án', desc: 'Tiêu đề mục dự án.' });
+  const c = new Card({ w: W, h: 110, theme, T: 15, title: 'Dự án', desc: 'Tiêu đề mục dự án.' });
   const L = theme.squares;
   c.add(c.text(48, 68, 'Dự án', { size: 40, weight: 700, cls: c.cls('slide', 0.2) }));
   const rnd = rng(hashSeed('projects'));
@@ -277,7 +277,7 @@ export function projectsHead(theme) {
 const hasMeta = () => config.projects.some((p) => p.description || p.language || (p.tags && p.tags.length));
 export function project(theme, proj) {
   const meta = hasMeta();
-  const c = new Card({ w: HALF, h: meta ? 200 : 120, theme, T: 12, title: proj.name, desc: `Repo ${proj.name}.` });
+  const c = new Card({ w: HALF, h: meta ? 200 : 120, theme, T: 15, title: proj.name, desc: `Repo ${proj.name}.` });
   const L = theme.squares;
   c.add(c.text(40, meta ? 66 : 72, clip(proj.name, 24), { size: meta ? 28 : 32, weight: 700, cls: c.cls('slide', 0.2) }));
   if (proj.description) wrap(proj.description, 50, 2).forEach((line, i) => c.add(c.text(40, 104 + i * 26, line, { size: 18, fill: theme.sub, cls: c.cls('slide', 0.45 + i * 0.12) })));
@@ -321,7 +321,7 @@ function iconSvg(name, color, size, x, y) {
 }
 
 export function link(theme, item) {
-  const c = new Card({ w: HALF, h: 120, theme, T: 11, title: `${item.label}: ${item.subtitle}`, desc: `Nút liên kết ${item.label}.` });
+  const c = new Card({ w: HALF, h: 120, theme, T: 15, title: `${item.label}: ${item.subtitle}`, desc: `Nút liên kết ${item.label}.` });
   const L = theme.squares;
   c.add(`<g class="${c.cls('pop', 0.2)}">${c.rect(28, 24, 72, 72, { fill: theme.tile, rx: 14 })}${iconSvg(item.icon, '#000000', 40, 44, 40)}</g>`);
   c.add(c.text(124, 60, item.label, { size: 30, weight: 700, cls: c.cls('slide', 0.4) }));
@@ -336,14 +336,14 @@ export function link(theme, item) {
 
 /* ------------------------------------------------------------------ footer */
 export function footer(theme) {
-  const c = new Card({ w: W, h: 190, theme, T: 12, title: 'git push origin main: Mọi thứ đã được cập nhật', desc: 'Dòng lệnh git push, thanh ô vuông đầy dần, rồi báo đã cập nhật.' });
+  const c = new Card({ w: W, h: 190, theme, T: 15, title: 'git push origin main: Mọi thứ đã được cập nhật', desc: 'Dòng lệnh git push, thanh ô vuông đầy dần, rồi báo đã cập nhật.' });
   const L = theme.squares;
   const cmd = '$ git push origin main';
   const size = 28, adv = size * 0.6, wCmd = cmd.length * adv;
   c.add(c.text(48, 62, cmd, { size, cls: c.cls('fade', 0) }));
   // typewriter cover: rests just right of the text, slides over it at the start of each loop
   c.add(`<rect class="x type" x="${r1(48 + wCmd + 4)}" y="30" width="${r1(wCmd + 8)}" height="44" fill="${theme.card}"/>`);
-  c.extraCss += `@keyframes type{0%,3%{transform:translateX(${-r1(wCmd + 4)}px);animation-timing-function:steps(${cmd.length},end)}16%,100%{transform:translateX(0)}}.type{animation:type 12s linear infinite both}`;
+  c.extraCss += `@keyframes type{0%,3%{transform:translateX(${-r1(wCmd + 4)}px);animation-timing-function:steps(${cmd.length},end)}16%,100%{transform:translateX(0)}}.type{animation:type 15s linear infinite both}`;
 
   const n = 46, p = 25, s = 19, bx = 48, by = 96;
   let empty = '', fill = '';
