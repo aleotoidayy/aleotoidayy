@@ -3,7 +3,7 @@
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/header-dark.svg"><img src="profile/cards/header-light.svg" alt="ALEOO, Hanoi, Vietnam" width="100%"></picture>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/about-dark.svg"><img src="profile/cards/about-light.svg" alt="Giới thiệu dưới dạng git log: feat: đang cảm thấy nhớ em (hôm nay); docs: đang cảm thấy nhớ em (tuần này); release: đang cảm thấy nhớ em (tháng trước); đã tham gia github (2025)" width="100%"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/about-dark.svg"><img src="profile/cards/about-light.svg" alt="Giới thiệu dưới dạng git log: đang cảm thấy nhớ em (hôm nay); đang cảm thấy nhớ em (tuần này); đang cảm thấy nhớ em (tháng trước); đã tham gia github (2025)" width="100%"></picture>
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg"><img src="profile/cards/streak-light.svg" alt="Biểu đồ đóng góp với tổng đóng góp, chuỗi hiện tại và chuỗi dài nhất" width="100%"></picture>
 
