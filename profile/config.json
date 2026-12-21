@@ -5,17 +5,17 @@
   "photo": "profile/assets/photo.png",
   "about": [
     {
-      "message": "feat: đang cảm thấy nhớ em",
+      "message": "đang cảm thấy nhớ em",
       "date": "hôm nay",
       "tag": "nhoemm"
     },
     {
-      "message": "docs: đang cảm thấy nhớ em",
+      "message": "đang cảm thấy nhớ em",
       "date": "tuần này",
       "tag": "nhoemm"
     },
     {
-      "message": "release: đang cảm thấy nhớ em",
+      "message": "đang cảm thấy nhớ em",
       "date": "tháng trước",
       "tag": "nhoemm"
     },
